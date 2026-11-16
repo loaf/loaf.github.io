@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="根据开源的权重文件，你能发现模型是用什么卡训练的。
+">
+<meta name="generator" content="Gridea loaf 1.0.0-loaf定制版">
+<title>一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹 | 亍云斋</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1794839166">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('plume:theme');
+    var dark = t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css?v=1794839166">
+
+
+  
+  <meta name="keywords" content="人工智能,AI,DeepSeek">
+  
+<meta name="description" content="根据开源的权重文件，你能发现模型是用什么卡训练的。">
+<link rel="canonical" href="https://loaf.github.io/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹","url":"https://loaf.github.io/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/","description":"根据开源的权重文件，你能发现模型是用什么卡训练的。","image":"/post-images/u5rJaI_1794839082447641700.png","datePublished":"2026-11-16T22:22:37+08:00","dateModified":"2026-11-16T22:24:42+08:00","author":{"@type":"Person","name":"亍云斋"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/theme/snail-new-small.png"},"name":"亍云斋"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://loaf.github.io","name":"亍云斋","position":1},{"@type":"ListItem","item":"https://loaf.github.io/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/","name":"一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹","position":2}]}</script>
+<meta property="og:title" content="一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹">
+<meta property="og:description" content="根据开源的权重文件，你能发现模型是用什么卡训练的。">
+<meta property="og:url" content="https://loaf.github.io/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="亍云斋">
+<meta property="og:image" content="/post-images/u5rJaI_1794839082447641700.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://loaf.github.io/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/">
+<meta name="twitter:title" content="一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹">
+<meta name="twitter:description" content="根据开源的权重文件，你能发现模型是用什么卡训练的。">
+<meta name="twitter:image" content="/post-images/u5rJaI_1794839082447641700.png">
+</head>
+<body>
+  <a class="vp-skip-link sr-only" href="#main-content">跳至主要內容</a>
+  <div class="theme-container no-sidebar has-toc">
+    
+<header class="vp-navbar">
+  <div class="vp-navbar-start">
+    <button class="vp-toggle-navbar-button" id="nav-toggle" type="button" aria-label="切换导航菜单" aria-expanded="false">
+      <span><span class="vp-top"></span><span class="vp-middle"></span><span class="vp-bottom"></span></span>
+    </button>
+    <a class="vp-brand" href="/">
+      
+      <img class="vp-nav-logo" src="/images/theme/snail-new-small.png" alt="亍云斋">
+      
+      <span class="vp-site-name hide-in-pad">亍云斋</span>
+    </a>
+  </div>
+
+  <div class="vp-navbar-center">
+    
+    <nav class="vp-nav-links">
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/">首页</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/sui-bi">随笔</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/ji-shu">技术</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/qita">其它</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/tags">标签</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/archives">归档</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/links">友链</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/post/about">关于</a>
+      </div>
+      
+    </nav>
+    
+  </div>
+
+  <div class="vp-navbar-end">
+    <button class="vp-color-mode-switch" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+    </button>
+
+    <div class="nav-search" id="search-btn" role="button" tabindex="0" aria-label="搜索文章">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="nav-search-text">搜索</span>
+      <span class="nav-search-kbd"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </div>
+  </div>
+
+  <div class="vp-nav-dropdown" id="nav-dropdown">
+    
+    <nav class="vp-nav-dropdown-links">
+      
+      <a data-nav-link href="/">首页</a>
+      
+      <a data-nav-link href="/category/sui-bi">随笔</a>
+      
+      <a data-nav-link href="/category/ji-shu">技术</a>
+      
+      <a data-nav-link href="/category/qita">其它</a>
+      
+      <a data-nav-link href="/tags">标签</a>
+      
+      <a data-nav-link href="/archives">归档</a>
+      
+      <a data-nav-link href="/links">友链</a>
+      
+      <a data-nav-link href="/post/about">关于</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+
+    <main class="vp-page" id="main-content">
+      <div class="post-layout">
+        <div class="post-column">
+          <header class="vp-page-title">
+            <h1>一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹</h1>
+            
+<div class="page-info">
+  <span class="page-author-info" title="作者🖊">
+    <svg class="icon author-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M649.6 633.6c86.4-48 147.2-144 147.2-249.6 0-160-128-288-288-288s-288 128-288 288c0 108.8 57.6 201.6 147.2 249.6-121.6 48-214.4 153.6-240 288-3.2 9.6 0 19.2 6.4 25.6 3.2 9.6 12.8 12.8 22.4 12.8h704c9.6 0 19.2-3.2 25.6-12.8 6.4-6.4 9.6-16 6.4-25.6-25.6-134.4-121.6-240-243.2-288z"/></svg>
+    <span><span class="page-author-item">loaf</span></span>
+  </span>
+  
+  <span class="page-date-info" title="写作日期📅">
+    <svg class="icon calendar-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M716.4 110.137c0-18.753-14.72-33.473-33.472-33.473-18.753 0-33.473 14.72-33.473 33.473v33.473h66.993v-33.473zm-334.87 0c0-18.753-14.72-33.473-33.473-33.473s-33.52 14.72-33.52 33.473v33.473h66.993v-33.473zm468.81 33.52H716.4v100.465c0 18.753-14.72 33.473-33.472 33.473a33.145 33.145 0 01-33.473-33.473V143.657H381.53v100.465c0 18.753-14.72 33.473-33.473 33.473a33.145 33.145 0 01-33.473-33.473V143.657H180.6A134.314 134.314 0 0046.66 277.595v535.756A134.314 134.314 0 00180.6 947.289h669.74a134.36 134.36 0 00133.94-133.938V277.595a134.314 134.314 0 00-133.94-133.938zm33.473 267.877H147.126a33.145 33.145 0 01-33.473-33.473c0-18.752 14.72-33.472 33.473-33.472h729.687c18.753 0 33.473 14.72 33.473 33.472a33.145 33.145 0 01-33.473 33.473z"/></svg>
+    <span>2026-11-16</span>
+  </span>
+  
+  
+  <span class="page-reading-time-info" title="阅读时长⏱">
+    <svg class="icon timer-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M799.387 122.15c4.402-2.978 7.38-7.897 7.38-13.463v-1.165c0-8.933-7.38-16.312-16.312-16.312H256.33c-8.933 0-16.311 7.38-16.311 16.312v1.165c0 5.825 2.977 10.874 7.637 13.592 4.143 194.44 97.22 354.963 220.201 392.763-122.204 37.542-214.893 196.511-220.2 389.397-4.661 5.049-7.638 11.651-7.638 19.03v5.825h566.49v-5.825c0-7.379-2.849-13.981-7.509-18.9-5.049-193.016-97.867-351.985-220.2-389.527 123.24-37.67 216.446-198.453 220.588-392.892zM531.16 450.445v352.632c117.674 1.553 211.787 40.778 211.787 88.676H304.097c0-48.286 95.149-87.382 213.728-88.676V450.445c-93.077-3.107-167.901-81.297-167.901-177.093 0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 80.463 61.433 145.504 136.906 145.504s136.906-65.041 136.906-145.504c0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 95.796-74.824 173.986-167.9 177.093z"/></svg>
+    <span>大约 8 分钟</span>
+  </span>
+  
+  
+  <span class="page-category-info" title="分类🌈">
+    
+    <a class="page-category-item clickable color4" href="/category/default/">默认分类</a>
+    
+  </span>
+  
+  
+  <span class="page-tag-info" title="标签🏷">
+    
+    <a class="page-tag-item clickable color3" href="/tag/ren-gong-zhi-neng/">人工智能</a>
+    
+    <a class="page-tag-item clickable color0" href="/tag/ai/">AI</a>
+    
+    <a class="page-tag-item clickable color2" href="/tag/deepseek/">DeepSeek</a>
+    
+  </span>
+  
+</div>
+
+            <hr>
+          </header>
+
+          <div class="vp-content">
+            <p>四天前，X 上有一篇文章引起了不少讨论。作者声称，仅凭分析公开模型权重中残留的&quot;初始化指纹&quot;，就能判定 DeepSeek、Moonshot、MiniMax、蚂蚁等几家的新模型（DeepSeek-V4-Flash、V4-Pro、Kimi K3、MiniMax-M3 等），是在被禁运的英伟达 Blackwell 芯片上训练的。</p>
+<p>我起初是不太相信的。权重文件本质上是一串数字，凭什么能从中看出训练用的是哪张卡？若照这个逻辑，就像端上一块蛋糕，不仅尝得出配料，还能报出烤箱的品牌——听起来近乎玄谈。</p>
+<p>但把材料读完，我发现这件事还真不算鬼扯。权重里的确可能留下初始化硬件的痕迹，也已有独立复现；只是不少转述把它的能力放大了：它读出的是&quot;最初用哪批卡把权重填出来&quot;，而不是&quot;整个训练自始至终都用什么卡&quot;。这两者还是有差别的。</p>
+<p>下面我想讲清三件事：这套&quot;权重法证&quot;究竟怎么做，它能说明什么、又不能说明什么，以及最后那个更实际的问题——如果确实拿不到英伟达的卡，国产芯片接不接得住。</p>
+<h2 id="heading">一、先看那份报告</h2>
+<p>按公开报道，Will DePue（曾在 OpenAI 参与 Sora，以及 o3、GPT-4o 的后训练）在 11 月 12 日发布了一份报告<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup> ，称在多个开源模型的权重里发现了与 Blackwell 相符的初始化布局。被点名的模型大致如下：</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>报告给出的 GPU 布局</th>
+<th>独立复现情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek-V3-Base（旧基准）</td>
+<td>Hopper · 132 SM</td>
+<td>已复现，H200 上 8/8 位精确</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Flash</td>
+<td>B200/B300 · 148 SM</td>
+<td>已复现，B200 上 445/469 行位精确</td>
+</tr>
+<tr>
+<td>DeepSeek-V4-Pro</td>
+<td>GB200/GB300 · 152 SM</td>
+<td>无未更新行，仅有统计推断</td>
+</tr>
+<tr>
+<td>Kimi K3</td>
+<td>GB200/GB300 · 152 SM</td>
+<td>权重哈希吻合，未在 152-SM 卡上复跑</td>
+</tr>
+<tr>
+<td>MiniMax-M3</td>
+<td>B200/B300 · 148 SM</td>
+<td>已复现，17/17 行高相关，非位精确</td>
+</tr>
+<tr>
+<td>Ling-3.1-flash（蚂蚁百灵）</td>
+<td>GB200/GB300 · 152 SM</td>
+<td>权重哈希吻合，未复跑</td>
+</tr>
+</tbody>
+</table>
+<p>需要留意的是，右列&quot;独立复现&quot;的成色并不整齐。证据最扎实的是 DeepSeek-V4-Flash，MiniMax-M3 次之，DeepSeek-V4-Pro 则基本只剩统计推断——因为它的权重里没有那种&quot;从未被训练改动过&quot;的行可用。这一点很关键，后文会解释。</p>
+<p>网上也有其他人的复现。sysnote 的分析<sup id="fnref:2"><a href="#fn:2" class="footnote-ref" role="doc-noteref">2</a></sup>说得很直接：</p>
+<blockquote>
+<p>训练前 PyTorch 用 cuRAND 的 Philox 向每个权重张量填入随机数。该生成器是确定性的：同一种子在任何芯片上都生成同一串数，变化的只是这串数落在什么位置。</p>
+</blockquote>
+<p>李博杰也从零实现了一套自己的方法<sup id="fnref:3"><a href="#fn:3" class="footnote-ref" role="doc-noteref">3</a></sup>。根据报告，他与 DePue 在 65 个模型上对 GPU 类型的判断完全一致，未出现矛盾。这些至少说明，&ldquo;指纹能被读出来&quot;并非空话。</p>
+<p>不过，读得出指纹，与证明整个训练用了什么卡，是两回事。</p>
+<h2 id="heading-1">二、指纹是怎么留下的</h2>
+<p>要理解这一点，得先知道权重文件从何而来。</p>
+<p>很多人把训练想成上学，从简单知识一点点往深里学。其实开头那一步更像：先把一整块毛坯浇出来，再慢慢雕刻。</p>
+<p><strong>第一步是确定架构。层数、隐藏维度、注意力头数、词表大小、专家数量，在训练开始前就全部定死。</strong> 以 DeepSeek-V4-Flash 为例：词表 129,280、隐藏维度 4,096，43 层 Transformer，每层 1 个共享专家加 256 个路由专家。</p>
+<p><strong>第二步是初始化，向每个位置填入随机数。</strong> PyTorch 在 CUDA 上是用 Philox 生成这串数的。种子决定&quot;从哪里开始数&rdquo;，但这些数具体落到哪个位置，取决于显卡的线程排布。</p>
+<p><strong>第三步才是训练。</strong> 前向计算、算 loss、反向传播、优化器更新——在架构不变的前提下，改变的是数值，不是形状。</p>
+<p>关键就在第二步。同一个种子，无论用哪张卡，产生的随机数序列都相同；不同的是它们被摆进张量各个位置的方式。PyTorch 填充张量时，CUDA kernel 要开多少线程，受 <strong>SM（流式多处理器）</strong> 的数量和每个 SM 可驻留线程数的限制。SM 一变，总线程数就变，同一串数便被&quot;错位&quot;分配到不同下标：</p>
+<ul>
+<li>Hopper 一代：132 个 SM，约 27 万个线程；</li>
+<li>B200/B300：148 个 SM，约 30 万个；</li>
+<li>GB200/GB300：152 个 SM，约 31 万个。</li>
+</ul>
+<p>因此，只要能反推出&quot;当初是按多少线程填的&quot;，就能推测出大致是哪一代卡。这就是指纹的数学基础。</p>
+<p>那训练为什么没有把这些痕迹抹掉？因为有些行始终没被训练过。embedding 的一行，需要对应一个在训练语料中出现过的 token，才可能获得梯度；而词表里总会保留一些永不出现的 token，比如 <code>&lt;reserved_12&gt;</code> 这类占位符，或为凑整而补上的填充行。权重衰减或许会把它们整体缩小一个比例，但图案仍在。当然有个前提：输入 embedding 不能与输出头权重绑定，否则这些行也会从输出端拿到梯度。</p>
+<h2 id="heading-2">三、它能说明什么，又说明不了什么</h2>
+<p>说到底，指纹读的就是权重里那些&quot;从未被训练改动过&quot;的数，<strong>它们保留的是被创建那一刻的硬件布局</strong>。</p>
+<p>学术地说，它恢复的是初始化时的线程布局；通俗地说，它只告诉你这块料出厂时落在哪台机器上，管不了后来被谁搬去加工。以我外行的理解，好比你能从蛋糕的模具纹路猜出烤盘出自哪家，却猜不出这块蛋糕中途是否被换到别的烤箱回炉。</p>
+<p>能看出来的大致有：初始化布局与某类配置相符（如 148 或 152 个 SM）；该模型是重新初始化出来的；某个 checkpoint 与某个种子、某种布局高度吻合；某些权重行确实还保留着初始化时的样子。</p>
+<p>推不出来的则更多：整个预训练是否全程都用这类卡；卡到底在哪、归谁、如何取得；是否违反出口管制；以及模型完整的训练脉络、中途换过什么硬件。</p>
+<p>这里有三点特别容易混淆，值得单独说明。</p>
+<p>第一，初始化与训练不是一回事。你若先在 Hopper 上初始化，后来全程转到 Blackwell 上继续预训练或微调，读出来仍然是 Hopper。读到的血统，是最早那次初始化的卡，而非最后训练它的卡。所以 V4-Flash 读出 148 SM，只能有力地说明&quot;初始化用的是 Blackwell 兼容布局&quot;，推不到&quot;整个预训练全程都在 Blackwell 上&quot;。很多人就是在这里过度推断了。</p>
+<p>第二，布局不等于芯片。<strong>SM 只是线程数的影子。</strong> AMD 的 MI300X 若把计算单元限制在 148 或 152 个，也能复现同样的布局。DePue 只对 V4-Flash 做了厂商区分：在他们找到的 377 个&quot;英伟达与 AMD 会算出不同结果&quot;的数值里，363 个与英伟达相符，没有一个与 AMD 相符。这基本排除了 AMD。但另外 5 个模型没有做同样的工作，只能说&quot;很不太可能是 AMD&quot;。何况 MI300X 本身也在管制清单上，&ldquo;不是英伟达&quot;并不等于&quot;就是国产卡&rdquo;。</p>
+<p>第三，读得出指纹，读不出是否合规。权重里没有交易记录、目的地和最终用户信息。同样的指纹，可能来自违规流入的卡，也可能来自境外机房里合法租用的算力。报告本身措辞也很谨慎，说指纹&quot;支持但不证明&quot;训练用了 Blackwell。这句话值得细读。</p>
+<h2 id="heading-3">四、会不会只是接着训？</h2>
+<p>讲到这里，你大概会反问：模型本来就能接着训，那 V4 会不会只是 V3 多喂了些数据？</p>
+<p>指纹能回答一半。如果 V4 是直接拿 V3 的权重往下练，embedding 那些行会保留 V3 的 132 SM，也就是 Hopper 布局。而实测 V4-Flash 是 148 SM，属 Blackwell 一档。这说明它的初始化是在 Blackwell 上重新做的，不是从 V3 顺下来的。Kimi K3 对 K2、MiniMax M3 对 M2 也类似，从官方技术报告看都是新架构、重新预训练；智谱有些模型读出来则对应更老的 Hopper 一档。</p>
+<p>但&quot;重新初始化&quot;只交代了开头，交代不了结尾。之后哪一步换没换卡，指纹看不出来。</p>
+<p>顺带解释一个我起初也绕进去的问题：既然能接着训，为什么还要重训？</p>
+<p>架构不变时，语料其实可以中途调整：多阶段数据配比、退火、中途增删数据、继续预训练，到后训练更换整套指令与偏好数据，都是常规做法。</p>
+<p>但继续训练并非没有代价：学习率如何安排、优化器状态如何衔接、数据分布会不会漂移、模型会不会遗忘，都是坎。</p>
+<p>而一旦某个数据源污染了评测集、又想干净地消除其影响，通常只能退回到它进入之前的 checkpoint 重训，机器遗忘、定向微调等办法未必能给出严格保证。</p>
+<p>重训也未必都是语料出了问题，架构、规模、优化方法、上下文长度、产品定位的变化，都可能需要从头再来。</p>
+<h2 id="heading-4">五、国产卡接不接得住</h2>
+<p>真正的问题在这里：如果中国公司都拿不到英伟达的卡，国产大模型还有没有机会？</p>
+<p>这恐怕不是一两个数字能回答的，得分层看。能跑推理是一回事，能做小规模训练是一回事，能支撑大规模前沿预训练又是另一回事，最后还要看整条产业链供不供得上。</p>
+<p>就现状而言，2026 年 3 月发布、搭载昇腾 950PR 的 Atlas 350 卡已经量产，FP4 算力约 1.56 PFLOPS，主要面向大模型的 prefill 和推荐业务。这里有个常被忽略的细节：<strong>950PR 面向推理预填充和推荐，华为路线图中真正面向解码与模型训练的是 950DT，计划 2026 年四季度才上。</strong> 用 950PR 的单卡算力去代表&quot;训练卡&quot;，其实是张冠李戴。</p>
+<p>即便要比较算力，也需说明按什么精度、是否使用稀疏、单卡还是整集群、显存带宽与互连处于什么水平。笼统地说&quot;相当于 Blackwell 的百分之十几到二十几&quot;，参考价值有限，也容易误导。</p>
+<p>更棘手的往往不是单卡峰值，而是整个系统。HBM 的容量与带宽、卡间互连、集群规模、通信库、编译器与框架生态、良率、交付节奏，任何一环掉链子都够受的。就以 HBM 为例，SemiAnalysis 估算 CXMT 在 2026 年大约能生产 200 万颗 HBM 堆栈——这个量级对昇腾整机出货是实打实的约束。这里也需提示：这是机构估算，且 HBM 堆栈、DRAM 颗粒、晶圆是不同的计量单位，不能混在一起比较。</p>
+<h2 id="heading-5">最后</h2>
+<p>回到开头那块蛋糕。权重里的初始化指纹，确实能给出一张出生证明，尤其是 DeepSeek-V4-Flash，它有力地指向&quot;初始化用的是 Blackwell 兼容布局&quot;。可它读不出完整的训练史，也读不出卡在哪里、如何取得、是否合规。</p>
+<p>至于国产卡能不能训出下一个前沿模型——我的看法是：答案多半不在单卡跑分上，而在 HBM、互连、软件栈、集群交付这些需要靠时间与产能积累的地方。那才是真正的耐力赛。</p>
+<p>最近有很多说法称 DeepSeek V5 完全在昇腾上训练，但都没有可靠的公开来源。我更愿意先把它当作一个愿望，而不是结论。很多时候，我们离&quot;听说&quot;不远，离&quot;证实&quot;却还远。但我相信这是唯一的道路。</p>
+<p>蛋糕出自哪家烤箱，我们可能看出几分影子；但要顺着往下查清整条生产线，其实不太可能。</p>
+<p><img src="/post-images/u5rJaI_1794839082392314300.png" alt="" /></p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>unemploymentlabs.com/checkpoint-forensics&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:2">
+<p>Will Dupue的Blackwell指纹重建版，sysnote.net/news/will-depue-s-blackwell-fingerprint-rebuilt-deepseek-v4-flash-and-kimi-k3-weights&#160;<a href="#fnref:2" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+<li id="fn:3">
+<p>从265个开源模型权重读出它们诞生在哪个GPU上 01.me/2026/11/checkpoint-forensics/&#160;<a href="#fnref:3" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+          </div>
+
+          <footer class="vp-page-meta">
+            
+            <div class="vp-meta-item git-info">
+              <div class="update-time">
+                <span class="vp-meta-label">最近更新</span>
+                <time class="vp-meta-info">2026-11-16</time>
+              </div>
+            </div>
+            
+          </footer>
+
+          
+          <nav class="vp-page-nav">
+            <span class="prev placeholder"></span>
+            
+            <a class="next" href="/post/mei-guo-ren-gei-zhong-guo-mo-xing-xi-nao/"><span class="vp-page-nav-label">下一篇</span><span class="vp-page-nav-title">美国人给中国模型“洗脑”</span></a>
+            
+          </nav>
+          
+
+          
+          <div id="comment" class="vp-comment">
+            
+            
+            <script>
+            (function () {
+              // 动态创建 giscus 脚本：初始主题读取页面当前 data-theme
+              // （head 中的暗色探测脚本已先行执行，值可靠），
+              // 避免暗色模式下评论区以亮色加载
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.setAttribute('data-repo', 'loaf/loaf.github.io');
+              s.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnkxMzE1MTQyMDg=');
+              s.setAttribute('data-category', 'Announcements');
+              s.setAttribute('data-category-id', 'DIC_kwDOB9a_YM4Cu-PA');
+              s.setAttribute('data-mapping', 'pathname');
+              s.setAttribute('data-strict', '0');
+              s.setAttribute('data-reactions-enabled', '1');
+              s.setAttribute('data-emit-metadata', '0');
+              s.setAttribute('data-input-position', 'top');
+              s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+              s.setAttribute('data-lang', 'zh-CN');
+              s.setAttribute('data-loading', 'lazy');
+              s.crossOrigin = 'anonymous';
+              s.async = true;
+              (document.currentScript.parentNode || document.body).appendChild(s);
+            })();
+            </script>
+            
+          </div>
+          
+        </div>
+
+        <aside class="vp-toc" id="vp-toc" hidden aria-label="本页目录">
+          <div class="vp-toc-holder">
+            <div class="vp-toc-title">目录</div>
+            <nav class="vp-toc-wrapper">
+              <ol class="vp-toc-list" id="vp-toc-list"></ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="vp-footer-wrapper">
+  <div class="vp-footer">
+    <span>Powered by loaf</span><span class="vp-footer-sep">·</span>
+    <span>© 2026 亍云斋</span>
+  </div>
+</footer>
+
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden>
+  <div class="sm-backdrop" data-sm-close></div>
+  <div class="sm-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <div class="sm-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="sm-input" type="text" placeholder="搜索文章标题、标签或正文…" autocomplete="off" spellcheck="false">
+      <span class="sm-esc">Esc</span>
+    </div>
+    <div class="sm-results" id="sm-results">
+      <div class="sm-hint">输入关键词开始搜索</div>
+    </div>
+    <div class="sm-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 切换</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+  <script>
+window.PLUME = {
+  highlight: !!(site.customConfig && site.customConfig.highlightCode),
+  base: '/'
+};
+</script>
+<script src="/scripts/main.js?v=1794839166" defer></script>
+
+<style>
+.gridea-viewer{position:fixed;inset:0;z-index:2147483000;background:rgba(17,17,20,.94);animation:gridea-viewer-fade .18s ease}
+@keyframes gridea-viewer-fade{from{opacity:0}to{opacity:1}}
+.gridea-viewer-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.gridea-viewer-img{max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;cursor:grab;will-change:transform;box-shadow:0 12px 48px rgba(0,0,0,.55);border-radius:2px}
+.gridea-viewer-img.gridea-viewer-grabbing{cursor:grabbing}
+.gridea-viewer-bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 8px;border-radius:999px;background:rgba(28,28,32,.9);box-shadow:0 4px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.gridea-viewer-bar button{appearance:none;border:0;background:transparent;color:#e8e8ea;width:34px;height:34px;border-radius:50%;font:500 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;transition:background .15s;padding:0}
+.gridea-viewer-bar button:hover{background:rgba(255,255,255,.14)}
+.gridea-viewer-pct{min-width:46px;text-align:center;color:#c9c9ce;font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+img.gridea-viewer-target{cursor:zoom-in}
+</style>
+<script>
+(function () {
+  'use strict';
+  if (window.__grideaImageViewer) return;
+  window.__grideaImageViewer = true;
+
+  var SVG_RE = /\.(svg|ico)([?#]|$)/i;
+
+  // 链接内图片（保持跳转）、显式 data-no-viewer、svg/ico 图标、加载后仍 ≤50px 的小图标不启用
+  function skip(img) {
+    if (img.closest('a')) return true;
+    if (img.closest('[data-no-viewer]')) return true;
+    var src = img.currentSrc || img.src || '';
+    if (SVG_RE.test(src)) return true;
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 50 && img.naturalHeight <= 50) return true;
+    return false;
+  }
+
+  // 给可查看的图片加放大镜光标提示（点击走事件委托，后续动态插入的图片同样生效）
+  function markTargets() {
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+      if (!skip(imgs[i])) imgs[i].classList.add('gridea-viewer-target');
+    }
+  }
+  markTargets();
+  window.addEventListener('load', markTargets);
+
+  document.addEventListener('click', function (e) {
+    var img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.classList.contains('gridea-viewer-img')) return; // 查看器内的图片自身
+    if (skip(img)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(img.currentSrc || img.src);
+  }, false);
+
+  var overlay = null, view = null, pct = null, btnFit = null;
+  var s = 1, tx = 0, ty = 0, fitS = 1, prevOverflow = '';
+
+  function vw() { return overlay ? overlay.clientWidth : window.innerWidth; }
+  function vh() { return overlay ? overlay.clientHeight : window.innerHeight; }
+
+  function render() {
+    view.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    if (pct) pct.textContent = Math.round(s * 100) + '%';
+    if (btnFit) btnFit.textContent = (Math.abs(s - fitS) < 0.005) ? '1:1' : '适应';
+  }
+
+  function reset(mode) {
+    fitS = Math.min(1, vw() / (view.naturalWidth || 1), vh() / (view.naturalHeight || 1));
+    s = mode === 'fit' ? fitS : 1;
+    tx = ty = 0;
+    render();
+  }
+
+  // 以视口内 (px,py) 为锚点缩放到 ns：锚点下的图像内容保持不动
+  function zoomTo(ns, px, py) {
+    ns = Math.min(20, Math.max(0.05, ns));
+    if (ns === s) return;
+    var qx = px - vw() / 2, qy = py - vh() / 2;
+    tx = qx - (qx - tx) * (ns / s);
+    ty = qy - (qy - ty) * (ns / s);
+    s = ns;
+    render();
+  }
+
+  var src = '';
+
+  function open(url) {
+    if (!url || overlay) return;
+    src = url;
+    overlay = document.createElement('div');
+    overlay.className = 'gridea-viewer';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    var stage = document.createElement('div');
+    stage.className = 'gridea-viewer-stage';
+
+    view = document.createElement('img');
+    view.className = 'gridea-viewer-img';
+    view.alt = '';
+    view.draggable = false;
+    view.onload = function () { reset('fit'); };
+    view.onerror = function () { close(); window.open(src, '_blank'); };
+    view.src = src;
+    if (view.complete && view.naturalWidth) reset('fit');
+
+    var bar = document.createElement('div');
+    bar.className = 'gridea-viewer-bar';
+    bar.innerHTML =
+      '<button type="button" data-act="out" title="缩小" aria-label="缩小">−</button>' +
+      '<span class="gridea-viewer-pct">100%</span>' +
+      '<button type="button" data-act="in" title="放大" aria-label="放大">+</button>' +
+      '<button type="button" data-act="fit" title="原始大小 / 适应窗口" aria-label="原始大小或适应窗口" style="width:auto;padding:0 10px;font-size:13px">1:1</button>' +
+      '<button type="button" data-act="save" title="下载原图" aria-label="下载原图">⤓</button>' +
+      '<button type="button" data-act="close" title="关闭" aria-label="关闭">✕</button>';
+    pct = bar.querySelector('.gridea-viewer-pct');
+    btnFit = bar.querySelector('[data-act="fit"]');
+
+    overlay.appendChild(stage);
+    overlay.appendChild(bar);
+    stage.appendChild(view);
+    document.body.appendChild(overlay);
+
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+
+    bindGestures();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+    else if (e.key === '-') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+  }
+
+  // ── 手势：单指/鼠标拖动平移，双指捏合缩放 ──
+  function bindGestures() {
+    var pointers = {};
+    var count = 0, moved = 0, pinch0 = 1, pinchS0 = 1, downEl = null;
+
+    overlay.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      moved = 0;
+      downEl = e.target;
+      // 工具栏不进入拖拽/指针捕获：一旦捕获，click 会被重定向到遮罩，
+      // 按钮将收不到原生点击（表现为"点按钮即关闭"）。按钮点击必须走原生路径。
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      count++;
+      if (overlay.setPointerCapture) { try { overlay.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (count === 2) {
+        var pts = values();
+        pinch0 = dist(pts[0], pts[1]) || 1;
+        pinchS0 = s;
+      }
+      view.classList.add('gridea-viewer-grabbing');
+    });
+
+    overlay.addEventListener('pointermove', function (e) {
+      var p = pointers[e.pointerId];
+      if (!p) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (count === 1) {
+        tx += dx; ty += dy;
+        render();
+      } else if (count === 2) {
+        var pts = values();
+        var ns = pinchS0 * (dist(pts[0], pts[1]) || 1) / pinch0;
+        var mx = (pts[0].x + pts[1].x) / 2 - vw() / 2;
+        var my = (pts[0].y + pts[1].y) / 2 - vh() / 2;
+        var clamped = Math.min(20, Math.max(0.05, ns));
+        if (clamped !== s) {
+          tx = mx - (mx - tx) * (clamped / s);
+          ty = my - (my - ty) * (clamped / s);
+          s = clamped;
+          render();
+        }
+      }
+    });
+
+    function end(e) {
+      if (pointers[e.pointerId]) { delete pointers[e.pointerId]; count--; }
+      if (count <= 0) view.classList.remove('gridea-viewer-grabbing');
+    }
+    overlay.addEventListener('pointerup', end);
+    overlay.addEventListener('pointercancel', end);
+
+    function values() {
+      var arr = [];
+      for (var k in pointers) arr.push(pointers[k]);
+      return arr;
+    }
+    function dist(a, b) {
+      var dx = a.x - b.x, dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    overlay.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      zoomTo(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+    }, { passive: false });
+
+    view.addEventListener('dblclick', function (e) {
+      zoomTo(Math.abs(s - fitS) < 0.005 ? 1 : fitS, e.clientX, e.clientY);
+    });
+
+    overlay.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (btn) {
+        var act = btn.getAttribute('data-act');
+        if (act === 'in') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+        else if (act === 'out') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+        else if (act === 'fit') reset(Math.abs(s - fitS) < 0.005 ? 'actual' : 'fit');
+        else if (act === 'save') save();
+        else if (act === 'close') close();
+        return;
+      }
+      // 工具栏区域（含按钮间隙）不当作遮罩点击
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      // 图片上的按下不关闭：指针捕获会把 click 重定向到遮罩，须按"按下元素"判断
+      if (downEl && (downEl === view || (downEl.closest && downEl.closest('.gridea-viewer-bar')))) return;
+      if (e.target === view) return;
+      if (moved > 6) return; // 拖动结束落在遮罩上也不关闭
+      close();
+    });
+  }
+
+  function save() {
+    var name = '';
+    try { name = decodeURIComponent((src.split(/[?#]/)[0].split('/').pop() || '')) } catch (err) { name = src.split(/[?#]/)[0].split('/').pop() || ''; }
+    if (!name) name = 'image';
+    fetch(src, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    }).then(function (b) {
+      if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
+        var ext = (b.type.split('/')[1] || '').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+        if (ext) name += '.' + ext;
+      }
+      var url = URL.createObjectURL(b);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }).catch(function () {
+      // 跨域且未开 CORS 的图床：download 属性无效，退化为新标签页打开原图
+      window.open(src, '_blank');
+    });
+  }
+
+  function close() {
+    if (!overlay) return;
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.style.overflow = prevOverflow;
+    overlay.remove();
+    overlay = null;
+  }
+})();
+</script>
+<script>console.log("\n%c ✦ Gridea loaf v1.0.0-loaf定制版 %c · Theme: plume v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
