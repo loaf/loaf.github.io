@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GLM发布了5.4，但是好像比较费钱
+">
+<meta name="generator" content="Gridea loaf 1.0.0-loaf定制版">
+<title>GLM5.4又慢又费钱？智谱说，我是故意的！ | 亍云斋</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1796650229">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('plume:theme');
+    var dark = t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css?v=1796650229">
+
+
+  
+  <meta name="keywords" content="人工智能,AI">
+  
+<meta name="description" content="GLM发布了5.4，但是好像比较费钱">
+<link rel="canonical" href="https://loaf.github.io/post/glm5-4-you-man-you-fei-qian-zhi-pu-shuo-wo-shi-gu-yi-de/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GLM5.4又慢又费钱？智谱说，我是故意的！","url":"https://loaf.github.io/post/glm5-4-you-man-you-fei-qian-zhi-pu-shuo-wo-shi-gu-yi-de/","description":"GLM发布了5.4，但是好像比较费钱","image":"/post-images/2Xfct7_1796306961143098300.png","datePublished":"2026-11-24T21:46:21+08:00","dateModified":"2026-12-03T22:09:21+08:00","author":{"@type":"Person","name":"亍云斋"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/theme/snail-new-small.png"},"name":"亍云斋"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://loaf.github.io","name":"亍云斋","position":1},{"@type":"ListItem","item":"https://loaf.github.io/post/glm5-4-you-man-you-fei-qian-zhi-pu-shuo-wo-shi-gu-yi-de/","name":"GLM5.4又慢又费钱？智谱说，我是故意的！","position":2}]}</script>
+<meta property="og:title" content="GLM5.4又慢又费钱？智谱说，我是故意的！">
+<meta property="og:description" content="GLM发布了5.4，但是好像比较费钱">
+<meta property="og:url" content="https://loaf.github.io/post/glm5-4-you-man-you-fei-qian-zhi-pu-shuo-wo-shi-gu-yi-de/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="亍云斋">
+<meta property="og:image" content="/post-images/2Xfct7_1796306961143098300.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://loaf.github.io/post/glm5-4-you-man-you-fei-qian-zhi-pu-shuo-wo-shi-gu-yi-de/">
+<meta name="twitter:title" content="GLM5.4又慢又费钱？智谱说，我是故意的！">
+<meta name="twitter:description" content="GLM发布了5.4，但是好像比较费钱">
+<meta name="twitter:image" content="/post-images/2Xfct7_1796306961143098300.png">
+</head>
+<body>
+  <a class="vp-skip-link sr-only" href="#main-content">跳至主要內容</a>
+  <div class="theme-container no-sidebar has-toc">
+    
+<header class="vp-navbar">
+  <div class="vp-navbar-start">
+    <button class="vp-toggle-navbar-button" id="nav-toggle" type="button" aria-label="切换导航菜单" aria-expanded="false">
+      <span><span class="vp-top"></span><span class="vp-middle"></span><span class="vp-bottom"></span></span>
+    </button>
+    <a class="vp-brand" href="/">
+      
+      <img class="vp-nav-logo" src="/images/theme/snail-new-small.png" alt="亍云斋">
+      
+      <span class="vp-site-name hide-in-pad">亍云斋</span>
+    </a>
+  </div>
+
+  <div class="vp-navbar-center">
+    
+    <nav class="vp-nav-links">
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/">首页</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/sui-bi">随笔</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/ji-shu">技术</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/qita">其它</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/tags">标签</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/archives">归档</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/links">友链</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/post/about">关于</a>
+      </div>
+      
+    </nav>
+    
+  </div>
+
+  <div class="vp-navbar-end">
+    <button class="vp-color-mode-switch" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+    </button>
+
+    <div class="nav-search" id="search-btn" role="button" tabindex="0" aria-label="搜索文章">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="nav-search-text">搜索</span>
+      <span class="nav-search-kbd"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </div>
+  </div>
+
+  <div class="vp-nav-dropdown" id="nav-dropdown">
+    
+    <nav class="vp-nav-dropdown-links">
+      
+      <a data-nav-link href="/">首页</a>
+      
+      <a data-nav-link href="/category/sui-bi">随笔</a>
+      
+      <a data-nav-link href="/category/ji-shu">技术</a>
+      
+      <a data-nav-link href="/category/qita">其它</a>
+      
+      <a data-nav-link href="/tags">标签</a>
+      
+      <a data-nav-link href="/archives">归档</a>
+      
+      <a data-nav-link href="/links">友链</a>
+      
+      <a data-nav-link href="/post/about">关于</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+
+    <main class="vp-page" id="main-content">
+      <div class="post-layout">
+        <div class="post-column">
+          <header class="vp-page-title">
+            <h1>GLM5.4又慢又费钱？智谱说，我是故意的！</h1>
+            
+<div class="page-info">
+  <span class="page-author-info" title="作者🖊">
+    <svg class="icon author-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M649.6 633.6c86.4-48 147.2-144 147.2-249.6 0-160-128-288-288-288s-288 128-288 288c0 108.8 57.6 201.6 147.2 249.6-121.6 48-214.4 153.6-240 288-3.2 9.6 0 19.2 6.4 25.6 3.2 9.6 12.8 12.8 22.4 12.8h704c9.6 0 19.2-3.2 25.6-12.8 6.4-6.4 9.6-16 6.4-25.6-25.6-134.4-121.6-240-243.2-288z"/></svg>
+    <span><span class="page-author-item">loaf</span></span>
+  </span>
+  
+  <span class="page-date-info" title="写作日期📅">
+    <svg class="icon calendar-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M716.4 110.137c0-18.753-14.72-33.473-33.472-33.473-18.753 0-33.473 14.72-33.473 33.473v33.473h66.993v-33.473zm-334.87 0c0-18.753-14.72-33.473-33.473-33.473s-33.52 14.72-33.52 33.473v33.473h66.993v-33.473zm468.81 33.52H716.4v100.465c0 18.753-14.72 33.473-33.472 33.473a33.145 33.145 0 01-33.473-33.473V143.657H381.53v100.465c0 18.753-14.72 33.473-33.473 33.473a33.145 33.145 0 01-33.473-33.473V143.657H180.6A134.314 134.314 0 0046.66 277.595v535.756A134.314 134.314 0 00180.6 947.289h669.74a134.36 134.36 0 00133.94-133.938V277.595a134.314 134.314 0 00-133.94-133.938zm33.473 267.877H147.126a33.145 33.145 0 01-33.473-33.473c0-18.752 14.72-33.472 33.473-33.472h729.687c18.753 0 33.473 14.72 33.473 33.472a33.145 33.145 0 01-33.473 33.473z"/></svg>
+    <span>2026-11-24</span>
+  </span>
+  
+  
+  <span class="page-reading-time-info" title="阅读时长⏱">
+    <svg class="icon timer-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M799.387 122.15c4.402-2.978 7.38-7.897 7.38-13.463v-1.165c0-8.933-7.38-16.312-16.312-16.312H256.33c-8.933 0-16.311 7.38-16.311 16.312v1.165c0 5.825 2.977 10.874 7.637 13.592 4.143 194.44 97.22 354.963 220.201 392.763-122.204 37.542-214.893 196.511-220.2 389.397-4.661 5.049-7.638 11.651-7.638 19.03v5.825h566.49v-5.825c0-7.379-2.849-13.981-7.509-18.9-5.049-193.016-97.867-351.985-220.2-389.527 123.24-37.67 216.446-198.453 220.588-392.892zM531.16 450.445v352.632c117.674 1.553 211.787 40.778 211.787 88.676H304.097c0-48.286 95.149-87.382 213.728-88.676V450.445c-93.077-3.107-167.901-81.297-167.901-177.093 0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 80.463 61.433 145.504 136.906 145.504s136.906-65.041 136.906-145.504c0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 95.796-74.824 173.986-167.9 177.093z"/></svg>
+    <span>大约 7 分钟</span>
+  </span>
+  
+  
+  <span class="page-category-info" title="分类🌈">
+    
+    <a class="page-category-item clickable color1" href="/category/sui-bi/">随笔</a>
+    
+  </span>
+  
+  
+  <span class="page-tag-info" title="标签🏷">
+    
+    <a class="page-tag-item clickable color3" href="/tag/ren-gong-zhi-neng/">人工智能</a>
+    
+    <a class="page-tag-item clickable color0" href="/tag/ai/">AI</a>
+    
+  </span>
+  
+</div>
+
+            <hr>
+          </header>
+
+          <div class="vp-content">
+            <p>昨天GLM低调发布了新版本，不是传闻已久的5.5，而是5.4。我赶紧更新了zcode，试用一下。和传闻中一样，又慢又烧Token。但是别着急吐槽，这是有说法的。</p>
+<p>智谱的官方也承认5.4是比较费钱的，所以他们主动给Coding plan的用户增加了50%的额度。不过我看了一下说明，因为我是老用户并没有周限额，所以这个50%可能还真享受不到。付出这么多代价，得到了什么呢？智谱说：GLM5.4的<strong>智能水平达到 2-3T 级模型</strong>。 这到底算什么水平呢？没有办法量化，不过Kimi K3.1和Qwen 3.8-max分别有2.8T和2.4T的总参数量。要知道，<strong>GLM 5.4的参数量是750B，只相当于前者的1/3到1/4</strong>。</p>
+<p>本文通过讲解它实现的技术，付出的代价和得到的增益来说明GLM是怎么做到这一点的。</p>
+<h2 id="glm-5453">GLM 5.4不是5.3的升级</h2>
+<p>GLM-5.4 <strong>不是</strong>在 GLM-5.3 成品之上再训一遍，而是回到 <strong>GLM-5 预训练基座（744B-A40B、78 层）</strong>，通过<strong>继续训练（continued training）</strong> 把其中 <strong>28 层改造成权重共享、执行两遍</strong>的 Loop Transformer。它与 GLM-5.3 是同基座分出的两条支线：5.3 的全部增益来自后训练，5.4 的增益来自架构改造 + 继续训练。</p>
+<p><img src="/post-images/1796306881753318700_0.png" alt="" /></p>
+<h2 id="glm-5">作为两者起点的基座是GLM-5</h2>
+<p>我们从GLM-5的技术报告<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>可以看到GLM-5有744B总参数，40B的激活参数，采用MoE架构。预训练数据为28.5T Token，采用Deepseek Sparse Attention(DSA)注意力机制，隐含层数为78层。</p>
+<p><img src="/post-images/1796306892788867000_0.png" alt="" /></p>
+<h2 id="glm-54">GLM-5.4是另一个技术尝试</h2>
+<p>GLM-5.3能力的增强是基于后训练，关于后训练，在我前面的文章《参数规模不增，GLM-5.3凭什么能成为国产模型的老大？》中已经有过详细的说明，这里不再赘述。</p>
+<p>GLM-5.4则走的另一条路，使用了 <strong>Looped Transformers</strong> 技术。根据公开的技术文档，GLM-5.4并不是语料数据开始训练，而是在现有的GLM-5基座的基础上训练改造而成。</p>
+<p>这里都是从一个已有的基座上开始训练，为什么说GLM 5.3是后训练而GLM 5.4是训练改造呢？关键在于改的东西不同，前者修改的是行为后者修改的是计算图。</p>
+<p>用一个通俗的比喻就是，后训练是给司机做培训，车没动。Loop改造是把改动机从单循环改成双循环。</p>
+<p>下面进入本文的学习重点：</p>
+<h2 id="looped-transformers">什么是Looped Transformers</h2>
+<p>要理解这个概念，我们得先复习一下 Transformer，然后再说明要在Transformer中的哪个部分进行Loop。</p>
+<p><img src="/post-images/1796306909890734300_0.png" alt="" /></p>
+<p>从下向上看，整个模型分左右两半。</p>
+<p>左边编码器（Encoder）负责读懂输入。右边的解码器（Decoder）负责生成输出。</p>
+<p>在传统的Transformer架构中，上图中橙色的框内的内容，按顺序走一遍即可，现在研究人员发现，如果将块内的内容重复地多走几轮，让一组权重共享层跑多遍，逐遍精炼上一遍的隐状态，效果会更好。</p>
+<p>拿GLM-5.4举例，原来在输出内容时，会分别对数据进行78步（层）处理，每层用不同的参数。现在对其中的28层重复处理一遍，相当于对数据进行了78+28=106次处理。</p>
+<p><img src="/post-images/1796306924487098700_0.png" alt="" /></p>
+<p>现在你可以理解为什么GLM-5.4运行起来会比5.3要慢的多了吧？因为它的每一个输出在模型内部都要被多加工几次。在服务器上运算的时间增加了。</p>
+<h2 id="heading">消除一个误会</h2>
+<p>我们在面对Looped Transformers模型，抱怨它慢时，往往说，它的推理深度增强了，所以会反复尝试。但这不是Loop的锅。从技术上来说，Loop增加了每个Token在模型内部被加工的次数，但这并不会导致反复尝试。<strong>智谱的马拉松式思考，是它后训练出来的行为倾向</strong>，不是内部循环多算了几遍。</p>
+<p>另外，Agent轮次也是反复尝试的原因。相同的模型，在不同的agent上跑相同的问题，尝试次数也是不同的。</p>
+<p>用一个通俗的话来说，在训练中loop，相当于把一本书的部分章节反复阅读，读的多了，对书中的推理链条的理解会深的多，但不会增加书本以外的内容。</p>
+<h2 id="looped-transformers-1">Looped Transformers其实是一个老概念</h2>
+<p>令人意外的是，将Transformer中部分内容循环多次并不是什么新技术，早在2018年，就有论文谈及这个概念。权重共享、同一组层反复执行的思想源头是 Dehghani et al. 的 Universal Transformer（ICLR 2019，arXiv:1807.03819）。</p>
+<p>之所以7年后才有实践，主要是因为现在训练技巧（随机循环深度、截断反向传播、归一化位置）成熟了，加上推理算力突然变得值钱。所以老点子也被重新翻出来了。如果算力充足，直接在外部的思维链上多加几次循环（类似于马拉松式思考，多想几遍）效果也挺好的。</p>
+<h2 id="heading-1">概念明确，但实施起来还是要改造架构</h2>
+<p>概念很容易理解，但是一旦在工程上实现，还是没那么简单的。智谱的技术博客里也提到实施中出现的问题和他们的解决方案。</p>
+<p>首先，把现成模型的中段层改成多遍循环时，直接覆盖隐状态会让激活范数在迭代间爆炸，下游层会收到超出其预期尺度和分布的表示。智谱的做法是为第一轮迭代加独立的逐token门，按比例把候选的更新写回残差流，而不是整份覆盖。博客在这里提到一个有趣的涌现现象：门会在训练后自己分化出两遍的不同角色。</p>
+<blockquote>
+<p>&ldquo;The first pass builds global context and writes conservatively with small gate values to keep scales stable. The second pass reuses this state to refine the output, opening the gates to write full updates.&rdquo;</p>
+</blockquote>
+<p>译：第一遍构建全局上下文，门开得小、保守写回以保持尺度稳定；第二遍复用这一状态做精炼，门全开、写回完整更新。</p>
+<blockquote>
+</blockquote>
+<p>出处：Z.ai 官方技术博客 z.ai/blog/glm-5.4</p>
+<p>第二，如果每轮保存完整的KV，内存随轮数翻倍，内存会不足。智谱的解法是，在跨循环 KV 共享之上，为新一遍补一个局部滑动窗口：第二遍复用第一遍选出的稀疏 KV，同时把自己新生成的 KV 只留在滑动窗口内；两路 KV 可在相同位置重叠，模型能同时注意到第一遍的上下文表示与第二遍更新后的局部表示。</p>
+<blockquote>
+<p>&ldquo;an extra loop only costs one sliding window of KV cache rather than a full context cache&rdquo;</p>
+</blockquote>
+<p>译：多循环一遍，只多付一份滑动窗口 KV 的成本，而不是一份完整的上下文缓存。由此得出 1M 上下文下相对 GLM-5.3 的部署成本涨幅可控（成本口径提醒见 1.3）。</p>
+<blockquote>
+</blockquote>
+<p>出处：Z.ai 官方技术博客 z.ai/blog/glm-5.4</p>
+<p><img src="/post-images/1796306945235050200_0.png" alt="" /></p>
+<p>第三，稀疏注意力索引复用。</p>
+<p>基座本身用稀疏注意力（DSA），每遍本来都要先跑 indexer 选位置。5.4 让第二遍直接沿用第一遍的索引：</p>
+<blockquote>
+<p>&ldquo;GLM-5.4&rsquo;s base model uses sparse attention. The second loop directly reuses the attention indices generated by the first loop&rsquo;s indexer, adding zero indexing overhead. Our experiments show this performs nearly identically to recomputing indices on every pass.&rdquo;</p>
+<p>译：第二遍直接复用第一遍 indexer 生成的注意力索引，零额外索引开销；厂商实验称其表现与每遍重算索引几乎无差别。</p>
+<p>出处：Z.ai 官方技术博客 z.ai/blog/glm-5.4</p>
+</blockquote>
+<h2 id="glm">下一代GLM走哪条路</h2>
+<p>从上面我们也能看到，GLM-5.3和GLM-5.4其实是在GLM-5的基座上走出的两条路。</p>
+<p>GLM-5.3之所以广受好评，主要是他通过后训练使得GLM在编程能力上效果突出。但在其它方面其实是有弱点的。所以智谱又打补丁式地发布了GLM-5.3 flash，加上了视觉功能。</p>
+<p>GLM-5.4则直接从基座开始训练，在保留代码能力的基础上，增强了更多的视频、CAD、交互式3D等能力。按他自己的说法，就是：</p>
+<blockquote>
+<p>&ldquo;Driven by improvements in both coding and vision, GLM-5.4 generalizes well beyond traditional software development.&rdquo;</p>
+</blockquote>
+<p>译：在代码与视觉两方面改进的驱动下，GLM-5.4 的泛化远远超出传统软件开发。</p>
+<blockquote>
+</blockquote>
+<p>出处：Z.ai 官方技术博客 z.ai/blog/glm-5.4</p>
+<p>这里，智谱发布的GLM-5.4，在大众的眼中，只是一个过渡模型。他们自己可能也是这么认为的，所以在官方博客中也承认有几个问题还没有解决：如何实现自适应算力、让更难的 token 动态获得更多迭代次数；以及当循环次数与模型规模继续增大时，循环的收益如何变化。</p>
+<p>那么以后GLM会走哪条路呢？我想可能还要看以上的技术问题能否顺利解决，同时也得看算力问题能否缓解。不过智谱自己到是很有信心，他们以成年人不做选择豪情宣布：</p>
+<p><strong>我们不在放大深度与放大模型规模之间二选一，两条都做。下一代显著更大的模型将继承本次全部经验。</strong></p>
+<h2 id="heading-2">结语</h2>
+<p>尽管智谱对自己的GLM-5.4充满信心，但作为一个用户，明明只要要让它解决一个小问题，却要花上几小时和一大堆Token，肯定是非常肉疼的。</p>
+<p>解决方法也只能是根据难度划分任务了，重要和困难的工作让GLM-5.4做，大量的普通任务让GLM-5.3-Flash去做。</p>
+<p><img src="/post-images/2Xfct7_1796306830490872900.png" alt="" /></p>
+<div class="footnotes" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn:1">
+<p>arXiv:2602.15763&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+          </div>
+
+          <footer class="vp-page-meta">
+            
+            <div class="vp-meta-item git-info">
+              <div class="update-time">
+                <span class="vp-meta-label">最近更新</span>
+                <time class="vp-meta-info">2026-12-03</time>
+              </div>
+            </div>
+            
+          </footer>
+
+          
+          <nav class="vp-page-nav">
+            
+            <a class="prev" href="/post/glm-5-4-xiang-dui-yu-5-3-flash-you-duo-da-de-ti-sheng/"><span class="vp-page-nav-label">上一篇</span><span class="vp-page-nav-title">GLM-5.4相对于5.3 Flash有多大的提升？</span></a>
+            
+            
+            <a class="next" href="/post/yi-ge-fang-bian-quan-wang-hao-yang-mao-de-dsh-cha-jian/"><span class="vp-page-nav-label">下一篇</span><span class="vp-page-nav-title">一个方便全网薅羊毛的DSH插件</span></a>
+            
+          </nav>
+          
+
+          
+          <div id="comment" class="vp-comment">
+            
+            
+            <script>
+            (function () {
+              // 动态创建 giscus 脚本：初始主题读取页面当前 data-theme
+              // （head 中的暗色探测脚本已先行执行，值可靠），
+              // 避免暗色模式下评论区以亮色加载
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.setAttribute('data-repo', 'loaf/loaf.github.io');
+              s.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnkxMzE1MTQyMDg=');
+              s.setAttribute('data-category', 'Announcements');
+              s.setAttribute('data-category-id', 'DIC_kwDOB9a_YM4Cu-PA');
+              s.setAttribute('data-mapping', 'pathname');
+              s.setAttribute('data-strict', '0');
+              s.setAttribute('data-reactions-enabled', '1');
+              s.setAttribute('data-emit-metadata', '0');
+              s.setAttribute('data-input-position', 'top');
+              s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+              s.setAttribute('data-lang', 'zh-CN');
+              s.setAttribute('data-loading', 'lazy');
+              s.crossOrigin = 'anonymous';
+              s.async = true;
+              (document.currentScript.parentNode || document.body).appendChild(s);
+            })();
+            </script>
+            
+          </div>
+          
+        </div>
+
+        <aside class="vp-toc" id="vp-toc" hidden aria-label="本页目录">
+          <div class="vp-toc-holder">
+            <div class="vp-toc-title">目录</div>
+            <nav class="vp-toc-wrapper">
+              <ol class="vp-toc-list" id="vp-toc-list"></ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="vp-footer-wrapper">
+  <div class="vp-footer">
+    <span>Powered by loaf</span><span class="vp-footer-sep">·</span>
+    <span>© 2026 亍云斋</span>
+  </div>
+</footer>
+
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden>
+  <div class="sm-backdrop" data-sm-close></div>
+  <div class="sm-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <div class="sm-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="sm-input" type="text" placeholder="搜索文章标题、标签或正文…" autocomplete="off" spellcheck="false">
+      <span class="sm-esc">Esc</span>
+    </div>
+    <div class="sm-results" id="sm-results">
+      <div class="sm-hint">输入关键词开始搜索</div>
+    </div>
+    <div class="sm-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 切换</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+  <script>
+window.PLUME = {
+  highlight: !!(site.customConfig && site.customConfig.highlightCode),
+  base: '/'
+};
+</script>
+<script src="/scripts/main.js?v=1796650229" defer></script>
+
+<style>
+.gridea-viewer{position:fixed;inset:0;z-index:2147483000;background:rgba(17,17,20,.94);animation:gridea-viewer-fade .18s ease}
+@keyframes gridea-viewer-fade{from{opacity:0}to{opacity:1}}
+.gridea-viewer-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.gridea-viewer-img{max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;cursor:grab;will-change:transform;box-shadow:0 12px 48px rgba(0,0,0,.55);border-radius:2px}
+.gridea-viewer-img.gridea-viewer-grabbing{cursor:grabbing}
+.gridea-viewer-bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 8px;border-radius:999px;background:rgba(28,28,32,.9);box-shadow:0 4px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.gridea-viewer-bar button{appearance:none;border:0;background:transparent;color:#e8e8ea;width:34px;height:34px;border-radius:50%;font:500 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;transition:background .15s;padding:0}
+.gridea-viewer-bar button:hover{background:rgba(255,255,255,.14)}
+.gridea-viewer-pct{min-width:46px;text-align:center;color:#c9c9ce;font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+img.gridea-viewer-target{cursor:zoom-in}
+</style>
+<script>
+(function () {
+  'use strict';
+  if (window.__grideaImageViewer) return;
+  window.__grideaImageViewer = true;
+
+  var SVG_RE = /\.(svg|ico)([?#]|$)/i;
+
+  // 链接内图片（保持跳转）、显式 data-no-viewer、svg/ico 图标、加载后仍 ≤50px 的小图标不启用
+  function skip(img) {
+    if (img.closest('a')) return true;
+    if (img.closest('[data-no-viewer]')) return true;
+    var src = img.currentSrc || img.src || '';
+    if (SVG_RE.test(src)) return true;
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 50 && img.naturalHeight <= 50) return true;
+    return false;
+  }
+
+  // 给可查看的图片加放大镜光标提示（点击走事件委托，后续动态插入的图片同样生效）
+  function markTargets() {
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+      if (!skip(imgs[i])) imgs[i].classList.add('gridea-viewer-target');
+    }
+  }
+  markTargets();
+  window.addEventListener('load', markTargets);
+
+  document.addEventListener('click', function (e) {
+    var img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.classList.contains('gridea-viewer-img')) return; // 查看器内的图片自身
+    if (skip(img)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(img.currentSrc || img.src);
+  }, false);
+
+  var overlay = null, view = null, pct = null, btnFit = null;
+  var s = 1, tx = 0, ty = 0, fitS = 1, prevOverflow = '';
+
+  function vw() { return overlay ? overlay.clientWidth : window.innerWidth; }
+  function vh() { return overlay ? overlay.clientHeight : window.innerHeight; }
+
+  function render() {
+    view.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    if (pct) pct.textContent = Math.round(s * 100) + '%';
+    if (btnFit) btnFit.textContent = (Math.abs(s - fitS) < 0.005) ? '1:1' : '适应';
+  }
+
+  function reset(mode) {
+    fitS = Math.min(1, vw() / (view.naturalWidth || 1), vh() / (view.naturalHeight || 1));
+    s = mode === 'fit' ? fitS : 1;
+    tx = ty = 0;
+    render();
+  }
+
+  // 以视口内 (px,py) 为锚点缩放到 ns：锚点下的图像内容保持不动
+  function zoomTo(ns, px, py) {
+    ns = Math.min(20, Math.max(0.05, ns));
+    if (ns === s) return;
+    var qx = px - vw() / 2, qy = py - vh() / 2;
+    tx = qx - (qx - tx) * (ns / s);
+    ty = qy - (qy - ty) * (ns / s);
+    s = ns;
+    render();
+  }
+
+  var src = '';
+
+  function open(url) {
+    if (!url || overlay) return;
+    src = url;
+    overlay = document.createElement('div');
+    overlay.className = 'gridea-viewer';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    var stage = document.createElement('div');
+    stage.className = 'gridea-viewer-stage';
+
+    view = document.createElement('img');
+    view.className = 'gridea-viewer-img';
+    view.alt = '';
+    view.draggable = false;
+    view.onload = function () { reset('fit'); };
+    view.onerror = function () { close(); window.open(src, '_blank'); };
+    view.src = src;
+    if (view.complete && view.naturalWidth) reset('fit');
+
+    var bar = document.createElement('div');
+    bar.className = 'gridea-viewer-bar';
+    bar.innerHTML =
+      '<button type="button" data-act="out" title="缩小" aria-label="缩小">−</button>' +
+      '<span class="gridea-viewer-pct">100%</span>' +
+      '<button type="button" data-act="in" title="放大" aria-label="放大">+</button>' +
+      '<button type="button" data-act="fit" title="原始大小 / 适应窗口" aria-label="原始大小或适应窗口" style="width:auto;padding:0 10px;font-size:13px">1:1</button>' +
+      '<button type="button" data-act="save" title="下载原图" aria-label="下载原图">⤓</button>' +
+      '<button type="button" data-act="close" title="关闭" aria-label="关闭">✕</button>';
+    pct = bar.querySelector('.gridea-viewer-pct');
+    btnFit = bar.querySelector('[data-act="fit"]');
+
+    overlay.appendChild(stage);
+    overlay.appendChild(bar);
+    stage.appendChild(view);
+    document.body.appendChild(overlay);
+
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+
+    bindGestures();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+    else if (e.key === '-') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+  }
+
+  // ── 手势：单指/鼠标拖动平移，双指捏合缩放 ──
+  function bindGestures() {
+    var pointers = {};
+    var count = 0, moved = 0, pinch0 = 1, pinchS0 = 1, downEl = null;
+
+    overlay.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      moved = 0;
+      downEl = e.target;
+      // 工具栏不进入拖拽/指针捕获：一旦捕获，click 会被重定向到遮罩，
+      // 按钮将收不到原生点击（表现为"点按钮即关闭"）。按钮点击必须走原生路径。
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      count++;
+      if (overlay.setPointerCapture) { try { overlay.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (count === 2) {
+        var pts = values();
+        pinch0 = dist(pts[0], pts[1]) || 1;
+        pinchS0 = s;
+      }
+      view.classList.add('gridea-viewer-grabbing');
+    });
+
+    overlay.addEventListener('pointermove', function (e) {
+      var p = pointers[e.pointerId];
+      if (!p) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (count === 1) {
+        tx += dx; ty += dy;
+        render();
+      } else if (count === 2) {
+        var pts = values();
+        var ns = pinchS0 * (dist(pts[0], pts[1]) || 1) / pinch0;
+        var mx = (pts[0].x + pts[1].x) / 2 - vw() / 2;
+        var my = (pts[0].y + pts[1].y) / 2 - vh() / 2;
+        var clamped = Math.min(20, Math.max(0.05, ns));
+        if (clamped !== s) {
+          tx = mx - (mx - tx) * (clamped / s);
+          ty = my - (my - ty) * (clamped / s);
+          s = clamped;
+          render();
+        }
+      }
+    });
+
+    function end(e) {
+      if (pointers[e.pointerId]) { delete pointers[e.pointerId]; count--; }
+      if (count <= 0) view.classList.remove('gridea-viewer-grabbing');
+    }
+    overlay.addEventListener('pointerup', end);
+    overlay.addEventListener('pointercancel', end);
+
+    function values() {
+      var arr = [];
+      for (var k in pointers) arr.push(pointers[k]);
+      return arr;
+    }
+    function dist(a, b) {
+      var dx = a.x - b.x, dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    overlay.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      zoomTo(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+    }, { passive: false });
+
+    view.addEventListener('dblclick', function (e) {
+      zoomTo(Math.abs(s - fitS) < 0.005 ? 1 : fitS, e.clientX, e.clientY);
+    });
+
+    overlay.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (btn) {
+        var act = btn.getAttribute('data-act');
+        if (act === 'in') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+        else if (act === 'out') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+        else if (act === 'fit') reset(Math.abs(s - fitS) < 0.005 ? 'actual' : 'fit');
+        else if (act === 'save') save();
+        else if (act === 'close') close();
+        return;
+      }
+      // 工具栏区域（含按钮间隙）不当作遮罩点击
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      // 图片上的按下不关闭：指针捕获会把 click 重定向到遮罩，须按"按下元素"判断
+      if (downEl && (downEl === view || (downEl.closest && downEl.closest('.gridea-viewer-bar')))) return;
+      if (e.target === view) return;
+      if (moved > 6) return; // 拖动结束落在遮罩上也不关闭
+      close();
+    });
+  }
+
+  function save() {
+    var name = '';
+    try { name = decodeURIComponent((src.split(/[?#]/)[0].split('/').pop() || '')) } catch (err) { name = src.split(/[?#]/)[0].split('/').pop() || ''; }
+    if (!name) name = 'image';
+    fetch(src, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    }).then(function (b) {
+      if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
+        var ext = (b.type.split('/')[1] || '').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+        if (ext) name += '.' + ext;
+      }
+      var url = URL.createObjectURL(b);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }).catch(function () {
+      // 跨域且未开 CORS 的图床：download 属性无效，退化为新标签页打开原图
+      window.open(src, '_blank');
+    });
+  }
+
+  function close() {
+    if (!overlay) return;
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.style.overflow = prevOverflow;
+    overlay.remove();
+    overlay = null;
+  }
+})();
+</script>
+<script>console.log("\n%c ✦ Gridea loaf v1.0.0-loaf定制版 %c · Theme: plume v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

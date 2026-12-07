@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="教你从0开始学做AI短剧
+">
+<meta name="generator" content="Gridea loaf 1.0.0-loaf定制版">
+<title>手把手教你从0开始做AI短剧 | 亍云斋</title>
+<link rel="shortcut icon" href="/favicon.ico?v=1796650229">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('plume:theme');
+    var dark = t ? t === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (dark) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="/styles/main.css?v=1796650229">
+
+
+  
+  <meta name="keywords" content="人工智能,AIGC">
+  
+<meta name="description" content="教你从0开始学做AI短剧">
+<link rel="canonical" href="https://loaf.github.io/post/shou-ba-shou-jiao-ni-cong-0-kai-shi-zuo-ai-duan-ju/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"手把手教你从0开始做AI短剧","url":"https://loaf.github.io/post/shou-ba-shou-jiao-ni-cong-0-kai-shi-zuo-ai-duan-ju/","description":"教你从0开始学做AI短剧","image":"/post-images/qHapAa_1796306405875629300.jpg","datePublished":"2026-11-20T21:46:05+08:00","dateModified":"2026-12-03T22:00:05+08:00","author":{"@type":"Person","name":"亍云斋"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/theme/snail-new-small.png"},"name":"亍云斋"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://loaf.github.io","name":"亍云斋","position":1},{"@type":"ListItem","item":"https://loaf.github.io/post/shou-ba-shou-jiao-ni-cong-0-kai-shi-zuo-ai-duan-ju/","name":"手把手教你从0开始做AI短剧","position":2}]}</script>
+<meta property="og:title" content="手把手教你从0开始做AI短剧">
+<meta property="og:description" content="教你从0开始学做AI短剧">
+<meta property="og:url" content="https://loaf.github.io/post/shou-ba-shou-jiao-ni-cong-0-kai-shi-zuo-ai-duan-ju/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="亍云斋">
+<meta property="og:image" content="/post-images/qHapAa_1796306405875629300.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://loaf.github.io/post/shou-ba-shou-jiao-ni-cong-0-kai-shi-zuo-ai-duan-ju/">
+<meta name="twitter:title" content="手把手教你从0开始做AI短剧">
+<meta name="twitter:description" content="教你从0开始学做AI短剧">
+<meta name="twitter:image" content="/post-images/qHapAa_1796306405875629300.jpg">
+</head>
+<body>
+  <a class="vp-skip-link sr-only" href="#main-content">跳至主要內容</a>
+  <div class="theme-container no-sidebar has-toc">
+    
+<header class="vp-navbar">
+  <div class="vp-navbar-start">
+    <button class="vp-toggle-navbar-button" id="nav-toggle" type="button" aria-label="切换导航菜单" aria-expanded="false">
+      <span><span class="vp-top"></span><span class="vp-middle"></span><span class="vp-bottom"></span></span>
+    </button>
+    <a class="vp-brand" href="/">
+      
+      <img class="vp-nav-logo" src="/images/theme/snail-new-small.png" alt="亍云斋">
+      
+      <span class="vp-site-name hide-in-pad">亍云斋</span>
+    </a>
+  </div>
+
+  <div class="vp-navbar-center">
+    
+    <nav class="vp-nav-links">
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/">首页</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/sui-bi">随笔</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/ji-shu">技术</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/category/qita">其它</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/tags">标签</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/archives">归档</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/links">友链</a>
+      </div>
+      
+      <div class="vp-nav-item">
+        <a class="auto-link" data-nav-link href="/post/about">关于</a>
+      </div>
+      
+    </nav>
+    
+  </div>
+
+  <div class="vp-navbar-end">
+    <button class="vp-color-mode-switch" id="theme-toggle" type="button" aria-label="切换深浅色">
+      <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
+    </button>
+
+    <div class="nav-search" id="search-btn" role="button" tabindex="0" aria-label="搜索文章">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="nav-search-text">搜索</span>
+      <span class="nav-search-kbd"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+    </div>
+  </div>
+
+  <div class="vp-nav-dropdown" id="nav-dropdown">
+    
+    <nav class="vp-nav-dropdown-links">
+      
+      <a data-nav-link href="/">首页</a>
+      
+      <a data-nav-link href="/category/sui-bi">随笔</a>
+      
+      <a data-nav-link href="/category/ji-shu">技术</a>
+      
+      <a data-nav-link href="/category/qita">其它</a>
+      
+      <a data-nav-link href="/tags">标签</a>
+      
+      <a data-nav-link href="/archives">归档</a>
+      
+      <a data-nav-link href="/links">友链</a>
+      
+      <a data-nav-link href="/post/about">关于</a>
+      
+    </nav>
+    
+  </div>
+</header>
+
+
+    <main class="vp-page" id="main-content">
+      <div class="post-layout">
+        <div class="post-column">
+          <header class="vp-page-title">
+            <h1>手把手教你从0开始做AI短剧</h1>
+            
+<div class="page-info">
+  <span class="page-author-info" title="作者🖊">
+    <svg class="icon author-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M649.6 633.6c86.4-48 147.2-144 147.2-249.6 0-160-128-288-288-288s-288 128-288 288c0 108.8 57.6 201.6 147.2 249.6-121.6 48-214.4 153.6-240 288-3.2 9.6 0 19.2 6.4 25.6 3.2 9.6 12.8 12.8 22.4 12.8h704c9.6 0 19.2-3.2 25.6-12.8 6.4-6.4 9.6-16 6.4-25.6-25.6-134.4-121.6-240-243.2-288z"/></svg>
+    <span><span class="page-author-item">loaf</span></span>
+  </span>
+  
+  <span class="page-date-info" title="写作日期📅">
+    <svg class="icon calendar-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M716.4 110.137c0-18.753-14.72-33.473-33.472-33.473-18.753 0-33.473 14.72-33.473 33.473v33.473h66.993v-33.473zm-334.87 0c0-18.753-14.72-33.473-33.473-33.473s-33.52 14.72-33.52 33.473v33.473h66.993v-33.473zm468.81 33.52H716.4v100.465c0 18.753-14.72 33.473-33.472 33.473a33.145 33.145 0 01-33.473-33.473V143.657H381.53v100.465c0 18.753-14.72 33.473-33.473 33.473a33.145 33.145 0 01-33.473-33.473V143.657H180.6A134.314 134.314 0 0046.66 277.595v535.756A134.314 134.314 0 00180.6 947.289h669.74a134.36 134.36 0 00133.94-133.938V277.595a134.314 134.314 0 00-133.94-133.938zm33.473 267.877H147.126a33.145 33.145 0 01-33.473-33.473c0-18.752 14.72-33.472 33.473-33.472h729.687c18.753 0 33.473 14.72 33.473 33.472a33.145 33.145 0 01-33.473 33.473z"/></svg>
+    <span>2026-11-20</span>
+  </span>
+  
+  
+  <span class="page-reading-time-info" title="阅读时长⏱">
+    <svg class="icon timer-icon" viewBox="0 0 1024 1024" fill="currentColor" aria-hidden="true"><path d="M799.387 122.15c4.402-2.978 7.38-7.897 7.38-13.463v-1.165c0-8.933-7.38-16.312-16.312-16.312H256.33c-8.933 0-16.311 7.38-16.311 16.312v1.165c0 5.825 2.977 10.874 7.637 13.592 4.143 194.44 97.22 354.963 220.201 392.763-122.204 37.542-214.893 196.511-220.2 389.397-4.661 5.049-7.638 11.651-7.638 19.03v5.825h566.49v-5.825c0-7.379-2.849-13.981-7.509-18.9-5.049-193.016-97.867-351.985-220.2-389.527 123.24-37.67 216.446-198.453 220.588-392.892zM531.16 450.445v352.632c117.674 1.553 211.787 40.778 211.787 88.676H304.097c0-48.286 95.149-87.382 213.728-88.676V450.445c-93.077-3.107-167.901-81.297-167.901-177.093 0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 80.463 61.433 145.504 136.906 145.504s136.906-65.041 136.906-145.504c0-8.803 6.99-15.793 15.793-15.793 8.803 0 15.793 6.99 15.793 15.793 0 95.796-74.824 173.986-167.9 177.093z"/></svg>
+    <span>大约 5 分钟</span>
+  </span>
+  
+  
+  <span class="page-category-info" title="分类🌈">
+    
+    <a class="page-category-item clickable color1" href="/category/sui-bi/">随笔</a>
+    
+  </span>
+  
+  
+  <span class="page-tag-info" title="标签🏷">
+    
+    <a class="page-tag-item clickable color3" href="/tag/ren-gong-zhi-neng/">人工智能</a>
+    
+    <a class="page-tag-item clickable color0" href="/tag/aigc/">AIGC</a>
+    
+  </span>
+  
+</div>
+
+            <hr>
+          </header>
+
+          <div class="vp-content">
+            <p>最近有一句话很打动我：“与其期待人民艺术家，不如让人民成为艺术家。”我理解的重点是，与其让“艺术家”来表达大众的心声，不如让普通人也能拥有创作和表达的机会。</p>
+<p>AI正在降低这道门槛。比如Seedance系列，就让没有专业背景的人也能过一把导演瘾，用影像讲自己的故事。</p>
+<p><strong>本文想做的，就是陪零基础的你跨过AI的使用门槛：先学会用起来，再借它讲出自己的故事，让创造力真正落到实处。</strong></p>
+<h2 id="1-">1. 只需灵光一闪</h2>
+<p>先从一个念头开始。比如：我们可以用电脑模拟人类社会，如果被模拟的社会进化得比现实世界更快，会怎样？</p>
+<p>你相信这是个好故事，却未必能把它写成完整作品，只好作罢。到了AI时代，情况不一样了：可以让豆姐来帮忙。</p>
+<h2 id="2-">2. 让豆姐当枪手</h2>
+<p>直接对豆包说：</p>
+<blockquote>
+<p>一个科学家建一个模拟系统来模拟所在的宇宙，然后看着这个宇宙在不断地进化，最终这个宇宙的文明和技术已经进化到超过真实世界了，现在这个科学家非常恐惧和无措，不知道应该怎么办才好。根据这个脑洞写一个故事，要求情节适合于拍成短剧。也就是说，每一个线索都能用画面明示，不需要旁白</p>
+</blockquote>
+<p>豆姐在后台忙活几分钟，随后得意地向你汇报：</p>
+<blockquote>
+<p>剧本已写好，片名《观察者》，单集约 4 分钟、6 场戏：模拟宇宙从粒子演化到文明反超现实，再到模拟人察觉观察者、反向画出科学家的侧影；结尾以两掌隔屏对齐和黑场字幕收束，留下 &ldquo;哪一侧才是真实&rdquo; 的钩子。</p>
+<p>全片无旁白，所有线索（文明阶段、能级反超、被发现、失控断电）均由画面、动作和屏幕 UI 明示，场景集中在一间实验室，便于实拍。</p>
+</blockquote>
+<p>你可以顺着自己的想法和她反复交流、打磨，直到故事让你满意。</p>
+<h2 id="3-">3. 拉个助手省了编剧</h2>
+<p>还是让豆包来干活。给它引入一个视频生成技能，请它把上面的故事拆成适合拍摄的剧本。</p>
+<blockquote>
+<p>调用xxxx技能，将上面的文章改成适合Seedance生成的带分镜的提示词的剧本</p>
+</blockquote>
+<p>其中xxxx是技能名称。我随手选了一个内置的Seedance技能；刚开始你什么都不选也行。等熟悉各种AI工具后，再自由挑选和定制技能。</p>
+<p>很快，你就能拿到一份完整的分镜生成文本：</p>
+<blockquote>
+<p>已把剧本改写成可直接提交给 Seedance 生成的提示词：全片 2 分 45 秒，拆成 6 个生成段（各段 20、25、30、30、30、30 秒，均在 2.5 的单次上限内），另配一张 9 列完整分镜表和一份声音脚本，表格覆盖 36 个镜头。</p>
+<p>每段提示词都按固定五段式写成：先说明 0 秒基准，再绑定主体与风格，接着逐时间段写明画面、声音和台词，然后写转场和尾态，最后写全片一致性要求与禁区；时间轴从 0 秒开始连续无缝覆盖，可以直接逐段提交。</p>
+</blockquote>
+<h2 id="4-seedance-25-flash">4. 请Seedance 2.5 flash当摄影机</h2>
+<p>这里之所以用“请”，是因为要花钱了。：）</p>
+<p>最简单的办法，是把第一段提示词交给生视频的AI。</p>
+<p>我选的是Seedance 2.5 flash：flash版比标准版便宜、生成更快；画质虽不及标准版，却比早期2.0版好得多，性价比很高。当然，若能拿到大投资，就不必纠结性价比了。</p>
+<p>下面我把第一个镜头的完整提示词从豆包复制过来；后续镜头也照此处理。</p>
+<blockquote>
+<p>据下文，生成第一个镜头的视频，模型选择Doubao-Seedance-2.5-flahs，视频生成完成后，主角的形象生成一个我的虚拟人像资产：</p>
+<p>SEG01　00:00.0-00:20.0　模型 seedance-2.5-flash　时长 20 秒　比例 9:16</p>
+<p><strong>1. 输入资产定位与 0 秒基准</strong></p>
+<p>纯文本创作，无图片、视频或音频输入。0 秒为全黑画面，三块竖拼大屏的边框轮廓刚在黑暗中显影，屏幕尚未亮起，实验室只剩服务器指示灯的一点红光，看不见人物。</p>
+<p><strong>2. 参考主体绑定与生成目标</strong></p>
+<p>一名四十岁上下的东亚男性科学家独自在夜间地下实验室启动他自己建造的宇宙模拟装置。偏瘦，短黑发、鬓角微灰，深灰高领针织衫外穿深靛蓝、袖口磨损的实验服，不戴眼镜，神情克制。同一空间：占据画面上方三分之二的三块竖向拼接大屏；下方控制台，正中一枚带金属护圈的红色物理按键；右侧一块较小的独立屏；画面角落一台外壳泛黄的老旧服务器，指示灯稀疏。整体冷调，蓝白屏幕冷光是主光，台灯暖黄为副光；写实胶片质感、真实颗粒，不美化。竖构图，人物位于画面下三分之一，大屏纵深压在他头顶上方。全段无旁白。</p>
+<p><strong>3. 逐时间段动作、声音与脚本</strong></p>
+<p>0–2.5 秒：固定机位，全黑中三块大屏边框依次浮现，中间一块先亮，冷白闪两下后稳定，两侧随后点亮；屏内蓝白星云缓慢旋转，冷光勾出空椅背的轮廓。</p>
+<p>2.5–5 秒：林深从画面左下方入画，走到椅前坐下，肩背放松；他伸手按下控制台正中那枚带金属护圈的红色按键，按键下沉，指示灯由红转绿。</p>
+<p>5–8 秒：切到屏幕右下角的近景，时间戳数字飞速滚动到糊成残影；他半张脸被快滚的白光映得明暗闪烁，眼睛不眨。</p>
+<p>8–12 秒：硬切回大屏中景，散乱粒子被引力拉拢，聚成一枚金色恒星，恒星周围凝出蓝色行星，行星表面浮出海洋与褐色大陆。</p>
+<p>12–16 秒：同构图延续，行星夜面海岸线上亮起一簇极小的橘红火光，像一粒火星，微微跳动。</p>
+<p>16–20 秒：切到人物侧近景，他端起桌上一只早已凉透、杯壁无水汽的咖啡杯抿了一口，放回桌面，视线始终没有离开屏幕，嘴角平静。</p>
+<p>声音：0–20 秒，(极低频合成器长音持续，音压在环境之下)。0.8 秒&lt;大屏通电的电流滋啦声&gt;；4.3 秒&lt;红色按键按下的机械咔嗒声，带一声继电器吸合&gt;；5.2–7.5 秒&lt;时间戳快进的密集电子脉冲声&gt;；17.6 秒&lt;瓷杯轻碰桌面声&gt;。全段无旁白、无人声、无字幕。</p>
+<p><strong>4. 转场与尾态收束</strong></p>
+<p>段内按“三屏点亮—按键启动—时间加速—宇宙成形—人物抿咖啡”的顺序硬切，不用叠化。结束在他放下杯子、目光仍锁在屏幕上的侧面状态，杯中咖啡已凉，屏幕内海岸火光仍缓慢跳动，供下一段接文明演进。</p>
+<p><strong>5. 全片一致性与禁区</strong></p>
+<p>人物外观、服装和空间结构全段不变；屏幕上除时间戳数字外不生成任何可读文字，不出现乱码；不加旁白、不加字幕；不做科幻爆炸、激光、能量粒子包装；人物表情克制，不做夸张惊讶。</p>
+</blockquote>
+<p>很快，你就能看到生成的视频。我简单看了一遍，这位“摄影师”还算靠谱，至少比我专业。</p>
+<p>如果对成片满意，记得把出现的人物固定下来——也就是保存角色照片。你可以直接在对话框里让AI代劳。这样下次生成后面的内容时，人物就不会变形了。</p>
+<p>后面的操作就简单了：一段段输入提示词，再用你这位“业余导演”的专业眼光逐段审核；不满意就重新生成。只要工资给够（充好值），不必照顾这位“摄影师”的情绪。</p>
+<h2 id="5-">5. 戴上你的导演帽，来个剪辑版</h2>
+<p>最后你会得到一系列镜头片段，要做的就是把它们拼接成完整影片。</p>
+<p>你可以先试试让AI直接拼接；我用的是免费剪辑软件“剪映”，没做特效，直接导出成片。<br />
+<video src="/post-images/1796306255434557200_0.mp4" controls playsinline preload="metadata" style="max-width:100%"></video></p>
+<p>不论剧本质量如何，本文已经带你从零开始做出了一部短剧。</p>
+<h2 id="heading">结语</h2>
+<p>最后简单总结一下。</p>
+<p>演示短剧总长2分45秒，生成过程中没有返工，花费165元，恰好合每秒1元。当然这是巧合——视频生成其实按Token计费，不按时间。这里只是给大家一个参考基准。</p>
+<p>生成效果大家可以自行体会，我个人觉得性价比一流。若想更进一步，上面每一步都还有学习和优化的空间。只要跨过门槛，门外就是新的世界。</p>
+<p><img src="/post-images/qHapAa_1796306405837237300.jpg" alt="" /></p>
+
+          </div>
+
+          <footer class="vp-page-meta">
+            
+            <div class="vp-meta-item git-info">
+              <div class="update-time">
+                <span class="vp-meta-label">最近更新</span>
+                <time class="vp-meta-info">2026-12-03</time>
+              </div>
+            </div>
+            
+          </footer>
+
+          
+          <nav class="vp-page-nav">
+            
+            <a class="prev" href="/post/yi-ge-fang-bian-quan-wang-hao-yang-mao-de-dsh-cha-jian/"><span class="vp-page-nav-label">上一篇</span><span class="vp-page-nav-title">一个方便全网薅羊毛的DSH插件</span></a>
+            
+            
+            <a class="next" href="/post/yi-kuai-dan-gao-neng-chi-chu-kao-xiang-de-pin-pai-ma-cang-zai-mo-xing-quan-zhong-li-de-xian-ka-zhi-wen/"><span class="vp-page-nav-label">下一篇</span><span class="vp-page-nav-title">一块蛋糕，能吃出烤箱的品牌吗？——藏在模型权重里的显卡指纹</span></a>
+            
+          </nav>
+          
+
+          
+          <div id="comment" class="vp-comment">
+            
+            
+            <script>
+            (function () {
+              // 动态创建 giscus 脚本：初始主题读取页面当前 data-theme
+              // （head 中的暗色探测脚本已先行执行，值可靠），
+              // 避免暗色模式下评论区以亮色加载
+              var s = document.createElement('script');
+              s.src = 'https://giscus.app/client.js';
+              s.setAttribute('data-repo', 'loaf/loaf.github.io');
+              s.setAttribute('data-repo-id', 'MDEwOlJlcG9zaXRvcnkxMzE1MTQyMDg=');
+              s.setAttribute('data-category', 'Announcements');
+              s.setAttribute('data-category-id', 'DIC_kwDOB9a_YM4Cu-PA');
+              s.setAttribute('data-mapping', 'pathname');
+              s.setAttribute('data-strict', '0');
+              s.setAttribute('data-reactions-enabled', '1');
+              s.setAttribute('data-emit-metadata', '0');
+              s.setAttribute('data-input-position', 'top');
+              s.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+              s.setAttribute('data-lang', 'zh-CN');
+              s.setAttribute('data-loading', 'lazy');
+              s.crossOrigin = 'anonymous';
+              s.async = true;
+              (document.currentScript.parentNode || document.body).appendChild(s);
+            })();
+            </script>
+            
+          </div>
+          
+        </div>
+
+        <aside class="vp-toc" id="vp-toc" hidden aria-label="本页目录">
+          <div class="vp-toc-holder">
+            <div class="vp-toc-title">目录</div>
+            <nav class="vp-toc-wrapper">
+              <ol class="vp-toc-list" id="vp-toc-list"></ol>
+            </nav>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="vp-footer-wrapper">
+  <div class="vp-footer">
+    <span>Powered by loaf</span><span class="vp-footer-sep">·</span>
+    <span>© 2026 亍云斋</span>
+  </div>
+</footer>
+
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden>
+  <div class="sm-backdrop" data-sm-close></div>
+  <div class="sm-panel" role="dialog" aria-modal="true" aria-label="搜索文章">
+    <div class="sm-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="sm-input" type="text" placeholder="搜索文章标题、标签或正文…" autocomplete="off" spellcheck="false">
+      <span class="sm-esc">Esc</span>
+    </div>
+    <div class="sm-results" id="sm-results">
+      <div class="sm-hint">输入关键词开始搜索</div>
+    </div>
+    <div class="sm-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 切换</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+  <script>
+window.PLUME = {
+  highlight: !!(site.customConfig && site.customConfig.highlightCode),
+  base: '/'
+};
+</script>
+<script src="/scripts/main.js?v=1796650229" defer></script>
+
+<style>
+.gridea-viewer{position:fixed;inset:0;z-index:2147483000;background:rgba(17,17,20,.94);animation:gridea-viewer-fade .18s ease}
+@keyframes gridea-viewer-fade{from{opacity:0}to{opacity:1}}
+.gridea-viewer-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.gridea-viewer-img{max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;cursor:grab;will-change:transform;box-shadow:0 12px 48px rgba(0,0,0,.55);border-radius:2px}
+.gridea-viewer-img.gridea-viewer-grabbing{cursor:grabbing}
+.gridea-viewer-bar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px 8px;border-radius:999px;background:rgba(28,28,32,.9);box-shadow:0 4px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+.gridea-viewer-bar button{appearance:none;border:0;background:transparent;color:#e8e8ea;width:34px;height:34px;border-radius:50%;font:500 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;transition:background .15s;padding:0}
+.gridea-viewer-bar button:hover{background:rgba(255,255,255,.14)}
+.gridea-viewer-pct{min-width:46px;text-align:center;color:#c9c9ce;font:12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;user-select:none}
+img.gridea-viewer-target{cursor:zoom-in}
+</style>
+<script>
+(function () {
+  'use strict';
+  if (window.__grideaImageViewer) return;
+  window.__grideaImageViewer = true;
+
+  var SVG_RE = /\.(svg|ico)([?#]|$)/i;
+
+  // 链接内图片（保持跳转）、显式 data-no-viewer、svg/ico 图标、加载后仍 ≤50px 的小图标不启用
+  function skip(img) {
+    if (img.closest('a')) return true;
+    if (img.closest('[data-no-viewer]')) return true;
+    var src = img.currentSrc || img.src || '';
+    if (SVG_RE.test(src)) return true;
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 50 && img.naturalHeight <= 50) return true;
+    return false;
+  }
+
+  // 给可查看的图片加放大镜光标提示（点击走事件委托，后续动态插入的图片同样生效）
+  function markTargets() {
+    var imgs = document.images;
+    for (var i = 0; i < imgs.length; i++) {
+      if (!skip(imgs[i])) imgs[i].classList.add('gridea-viewer-target');
+    }
+  }
+  markTargets();
+  window.addEventListener('load', markTargets);
+
+  document.addEventListener('click', function (e) {
+    var img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    if (img.classList.contains('gridea-viewer-img')) return; // 查看器内的图片自身
+    if (skip(img)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(img.currentSrc || img.src);
+  }, false);
+
+  var overlay = null, view = null, pct = null, btnFit = null;
+  var s = 1, tx = 0, ty = 0, fitS = 1, prevOverflow = '';
+
+  function vw() { return overlay ? overlay.clientWidth : window.innerWidth; }
+  function vh() { return overlay ? overlay.clientHeight : window.innerHeight; }
+
+  function render() {
+    view.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    if (pct) pct.textContent = Math.round(s * 100) + '%';
+    if (btnFit) btnFit.textContent = (Math.abs(s - fitS) < 0.005) ? '1:1' : '适应';
+  }
+
+  function reset(mode) {
+    fitS = Math.min(1, vw() / (view.naturalWidth || 1), vh() / (view.naturalHeight || 1));
+    s = mode === 'fit' ? fitS : 1;
+    tx = ty = 0;
+    render();
+  }
+
+  // 以视口内 (px,py) 为锚点缩放到 ns：锚点下的图像内容保持不动
+  function zoomTo(ns, px, py) {
+    ns = Math.min(20, Math.max(0.05, ns));
+    if (ns === s) return;
+    var qx = px - vw() / 2, qy = py - vh() / 2;
+    tx = qx - (qx - tx) * (ns / s);
+    ty = qy - (qy - ty) * (ns / s);
+    s = ns;
+    render();
+  }
+
+  var src = '';
+
+  function open(url) {
+    if (!url || overlay) return;
+    src = url;
+    overlay = document.createElement('div');
+    overlay.className = 'gridea-viewer';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+
+    var stage = document.createElement('div');
+    stage.className = 'gridea-viewer-stage';
+
+    view = document.createElement('img');
+    view.className = 'gridea-viewer-img';
+    view.alt = '';
+    view.draggable = false;
+    view.onload = function () { reset('fit'); };
+    view.onerror = function () { close(); window.open(src, '_blank'); };
+    view.src = src;
+    if (view.complete && view.naturalWidth) reset('fit');
+
+    var bar = document.createElement('div');
+    bar.className = 'gridea-viewer-bar';
+    bar.innerHTML =
+      '<button type="button" data-act="out" title="缩小" aria-label="缩小">−</button>' +
+      '<span class="gridea-viewer-pct">100%</span>' +
+      '<button type="button" data-act="in" title="放大" aria-label="放大">+</button>' +
+      '<button type="button" data-act="fit" title="原始大小 / 适应窗口" aria-label="原始大小或适应窗口" style="width:auto;padding:0 10px;font-size:13px">1:1</button>' +
+      '<button type="button" data-act="save" title="下载原图" aria-label="下载原图">⤓</button>' +
+      '<button type="button" data-act="close" title="关闭" aria-label="关闭">✕</button>';
+    pct = bar.querySelector('.gridea-viewer-pct');
+    btnFit = bar.querySelector('[data-act="fit"]');
+
+    overlay.appendChild(stage);
+    overlay.appendChild(bar);
+    stage.appendChild(view);
+    document.body.appendChild(overlay);
+
+    prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.addEventListener('keydown', onKey);
+
+    bindGestures();
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === '+' || e.key === '=') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+    else if (e.key === '-') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+  }
+
+  // ── 手势：单指/鼠标拖动平移，双指捏合缩放 ──
+  function bindGestures() {
+    var pointers = {};
+    var count = 0, moved = 0, pinch0 = 1, pinchS0 = 1, downEl = null;
+
+    overlay.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      moved = 0;
+      downEl = e.target;
+      // 工具栏不进入拖拽/指针捕获：一旦捕获，click 会被重定向到遮罩，
+      // 按钮将收不到原生点击（表现为"点按钮即关闭"）。按钮点击必须走原生路径。
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      count++;
+      if (overlay.setPointerCapture) { try { overlay.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (count === 2) {
+        var pts = values();
+        pinch0 = dist(pts[0], pts[1]) || 1;
+        pinchS0 = s;
+      }
+      view.classList.add('gridea-viewer-grabbing');
+    });
+
+    overlay.addEventListener('pointermove', function (e) {
+      var p = pointers[e.pointerId];
+      if (!p) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (count === 1) {
+        tx += dx; ty += dy;
+        render();
+      } else if (count === 2) {
+        var pts = values();
+        var ns = pinchS0 * (dist(pts[0], pts[1]) || 1) / pinch0;
+        var mx = (pts[0].x + pts[1].x) / 2 - vw() / 2;
+        var my = (pts[0].y + pts[1].y) / 2 - vh() / 2;
+        var clamped = Math.min(20, Math.max(0.05, ns));
+        if (clamped !== s) {
+          tx = mx - (mx - tx) * (clamped / s);
+          ty = my - (my - ty) * (clamped / s);
+          s = clamped;
+          render();
+        }
+      }
+    });
+
+    function end(e) {
+      if (pointers[e.pointerId]) { delete pointers[e.pointerId]; count--; }
+      if (count <= 0) view.classList.remove('gridea-viewer-grabbing');
+    }
+    overlay.addEventListener('pointerup', end);
+    overlay.addEventListener('pointercancel', end);
+
+    function values() {
+      var arr = [];
+      for (var k in pointers) arr.push(pointers[k]);
+      return arr;
+    }
+    function dist(a, b) {
+      var dx = a.x - b.x, dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    overlay.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      zoomTo(s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+    }, { passive: false });
+
+    view.addEventListener('dblclick', function (e) {
+      zoomTo(Math.abs(s - fitS) < 0.005 ? 1 : fitS, e.clientX, e.clientY);
+    });
+
+    overlay.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-act]') : null;
+      if (btn) {
+        var act = btn.getAttribute('data-act');
+        if (act === 'in') zoomTo(s * 1.25, vw() / 2, vh() / 2);
+        else if (act === 'out') zoomTo(s * 0.8, vw() / 2, vh() / 2);
+        else if (act === 'fit') reset(Math.abs(s - fitS) < 0.005 ? 'actual' : 'fit');
+        else if (act === 'save') save();
+        else if (act === 'close') close();
+        return;
+      }
+      // 工具栏区域（含按钮间隙）不当作遮罩点击
+      if (e.target.closest && e.target.closest('.gridea-viewer-bar')) return;
+      // 图片上的按下不关闭：指针捕获会把 click 重定向到遮罩，须按"按下元素"判断
+      if (downEl && (downEl === view || (downEl.closest && downEl.closest('.gridea-viewer-bar')))) return;
+      if (e.target === view) return;
+      if (moved > 6) return; // 拖动结束落在遮罩上也不关闭
+      close();
+    });
+  }
+
+  function save() {
+    var name = '';
+    try { name = decodeURIComponent((src.split(/[?#]/)[0].split('/').pop() || '')) } catch (err) { name = src.split(/[?#]/)[0].split('/').pop() || ''; }
+    if (!name) name = 'image';
+    fetch(src, { mode: 'cors' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.blob();
+    }).then(function (b) {
+      if (!/\.[a-z0-9]{2,5}$/i.test(name)) {
+        var ext = (b.type.split('/')[1] || '').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
+        if (ext) name += '.' + ext;
+      }
+      var url = URL.createObjectURL(b);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }).catch(function () {
+      // 跨域且未开 CORS 的图床：download 属性无效，退化为新标签页打开原图
+      window.open(src, '_blank');
+    });
+  }
+
+  function close() {
+    if (!overlay) return;
+    document.removeEventListener('keydown', onKey);
+    document.documentElement.style.overflow = prevOverflow;
+    overlay.remove();
+    overlay = null;
+  }
+})();
+</script>
+<script>console.log("\n%c ✦ Gridea loaf v1.0.0-loaf定制版 %c · Theme: plume v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>
